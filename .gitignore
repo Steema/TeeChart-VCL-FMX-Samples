@@ -30,3 +30,9 @@ FMX/RingBuffer/Linux64/
 *.rsm
 *.flat
 FMX/Demo_XE13/Android64/Release/
+FMX/Demo_XE13/Linux64/Release/TeeChart_Pro_Firemonkey_Demo
+FMX/Demo_XE13/WinARM64EC/Debug/*.pdb
+*.drc
+VCL/Boundary_Tool/*.map
+VCL/Boundary_Tool/*.MSR
+VCL/Boundary_Tool/*.nmt
