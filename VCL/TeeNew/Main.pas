@@ -45,7 +45,7 @@ uses
    TeeConst,
 
    {$IFNDEF TEELITE}
-   TeeTools,              
+   TeeTools,
    {$ENDIF}
 
    {$IFDEF D16}
@@ -55,10 +55,10 @@ uses
    {$ENDIF}
 
    {$IFDEF D22}
-   System.ImageList,
+   //System.ImageList,
    {$ENDIF}
 
-   Base, TeePenDlg;
+   Base, TeePenDlg, System.ImageList;
 
 Const
   TeeRegistryKey = '\Software\Steema Software\TeeChart Pro v'+TeeChartVersion+' VCL';
@@ -151,6 +151,7 @@ type
     AsFormat1: TMenuItem;
     GDI1: TMenuItem;
     CBoxGDIPlus: TCheckBox;
+    AsTeefile1: TMenuItem;
     procedure FormCreate(Sender: TObject);
     procedure TreeView1Change(Sender: TObject; Node: TTreeNode);
     procedure BNextClick(Sender: TObject);
@@ -200,6 +201,7 @@ type
     procedure sbCloseClick(Sender: TObject);
     procedure ExporttoPDF1Click(Sender: TObject);
     procedure GDI1Click(Sender: TObject);
+    procedure AsTeefile1Click(Sender: TObject);
   private
      { Private declarations }
      OldCodeFile     : String;
@@ -383,7 +385,7 @@ Uses {$IFDEF LINUX}
      TeeExceptionDialog,
      {$ENDIF}
 
-     EditChar, TeeExport, TeeStringsEditor, TeeBrushDlg,
+     EditChar, TeeExport, TeeStringsEditor, TeeBrushDlg, TeeStore,
      TeeNumericGauge, TeeEdiFont, TeeToolsGallery;
 
 Const
@@ -649,6 +651,40 @@ begin
      result:=TreeView2
   else
      result:=TreeSearch;
+end;
+
+procedure TTeeNewForm.AsTeefile1Click(Sender: TObject);
+var tmp : String;
+    t : Integer;
+    tmpPanel : TCustomTeePanel;
+    tmpName : String;
+begin
+  tmp:=GetCurrentDir;
+
+  if SelectDirectory('Select folder','',tmp) then
+  begin
+    tmp:=tmp+'\TeeNew';
+    CreateDir(tmp);
+
+    With TheTree do
+    for t:=0 to Items.Count-1 do
+    begin
+      Selected:=Items[t];
+      Application.ProcessMessages;
+
+      tmpPanel:=CurrentTeePanel;
+
+      if Assigned(tmpPanel) and (tmpPanel is TCustomChart) then
+      begin
+        tmpName:=tmp+'\'+TheForm.Name;
+
+        if ExtractFileExt(tmpName)='' then
+           tmpName:=tmpName+'.tee';
+
+        SaveChartToFile(TCustomChart(tmpPanel),tmpName);
+      end;
+    end;
+  end;
 end;
 
 procedure TTeeNewForm.BNextClick(Sender: TObject);
