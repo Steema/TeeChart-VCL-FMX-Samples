@@ -55,10 +55,10 @@ uses
    {$ENDIF}
 
    {$IFDEF D22}
-   //System.ImageList,
+   System.ImageList,
    {$ENDIF}
 
-   Base, TeePenDlg, System.ImageList;
+   Base, TeePenDlg;
 
 Const
   TeeRegistryKey = '\Software\Steema Software\TeeChart Pro v'+TeeChartVersion+' VCL';
